@@ -1,0 +1,263 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel2: #1e222b;
+  --border: #2c313d;
+  --text: #f0f2f5;
+  --muted: #a7afbc;
+  --accent: #5aa6ff;
+  --accent2: #38d99a;
+  --major: #5aa6ff;
+  --minor: #d98cff;
+  --dim: #ff8a8a;
+  --aug: #ffcf6a;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; } /* larger base size for readability */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 14px 60px;
+  line-height: 1.4;
+}
+
+.app {
+  width: 100%;
+  max-width: 780px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.subtitle {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+.picker {
+  margin-bottom: 22px;
+}
+
+.tonic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .tonic-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.tonic-btn, .mode-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 52px;
+}
+
+.tonic-btn:hover, .mode-btn:hover { border-color: var(--accent); }
+
+.tonic-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06122b;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mode-btn.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #04241a;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.results section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.results h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.results .section-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 14px;
+}
+
+/* Play button, used everywhere */
+.play-btn {
+  background: var(--panel2);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-btn:hover { background: var(--accent); color: #06122b; }
+.play-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Scale rows */
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.scale-row:first-of-type { border-top: none; }
+
+.scale-row .scale-label {
+  min-width: 150px;
+  font-weight: 600;
+}
+
+.scale-row .scale-notes {
+  color: var(--text);
+  font-size: 1.02rem;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Chords list */
+.chord-row {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+}
+.chord-row:first-of-type { border-top: none; }
+
+.chord-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chord-roman {
+  min-width: 46px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.chord-roman.major { background: rgba(90,166,255,0.18); color: var(--major); }
+.chord-roman.minor { background: rgba(217,140,255,0.18); color: var(--minor); }
+.chord-roman.diminished { background: rgba(255,138,138,0.18); color: var(--dim); }
+.chord-roman.augmented { background: rgba(255,207,106,0.18); color: var(--aug); }
+
+.chord-name {
+  flex: 1;
+  font-size: 1.05rem;
+}
+.chord-name .quality {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chord-alt {
+  margin-top: 8px;
+  margin-left: 60px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inversions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  margin-left: 60px;
+  gap: 10px;
+}
+
+.inversion-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.inversion-row .inv-label {
+  min-width: 110px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.inversion-row .inv-notes {
+  flex: 1;
+}
+
+/* Progressions */
+.progression-row {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.progression-row:first-of-type { border-top: none; }
+
+.progression-body { flex: 1; }
+
+.progression-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.progression-chords {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.progression-notes {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}

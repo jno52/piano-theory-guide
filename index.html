@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Guía de Tonalidades para Piano</title>
+<meta name="description" content="Escalas, acordes, inversiones y progresiones más usadas para cada tonalidad." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#171a21" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Tonalidades" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎼 Guía de Tonalidades para Piano</h1>
+      <p class="subtitle">Elige una tónica y un modo: verás la escala, los acordes de la tonalidad, sus inversiones y las progresiones más usadas.</p>
+    </header>
+
+    <section class="picker">
+      <h2>1. Tónica</h2>
+      <div id="tonicButtons" class="tonic-grid"></div>
+    </section>
+
+    <section class="picker">
+      <h2>2. Modo</h2>
+      <div id="modeButtons" class="mode-grid">
+        <button class="mode-btn active" data-mode="major">Mayor</button>
+        <button class="mode-btn" data-mode="minor">Menor</button>
+      </div>
+    </section>
+
+    <main id="results" class="results">
+      <p class="hint">👆 Elige una tónica arriba para empezar.</p>
+    </main>
+
+    <footer>
+      <p>Toca ▶ en cualquier escala, acorde o progresión para escucharlo.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

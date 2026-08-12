@@ -1,0 +1,9 @@
+{
+  "name": "Guía de Tonalidades para Piano",
+  "short_name": "Tonalidades",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#171a21",
+  "icons": []
+}
